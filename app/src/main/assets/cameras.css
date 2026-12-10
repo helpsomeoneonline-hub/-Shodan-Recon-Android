@@ -89,3 +89,14 @@ html,body{background:#151515;color:var(--white)}body{background-image:none}
 :is(#view-cameras,#view-gallery) .cam-card.selected{box-shadow:none;border-color:var(--cyan)}
 :is(#view-cameras,#view-gallery) .cam-thumb{background:#171717}
 .app{padding-top:12px;padding-bottom:100px} .view{scroll-margin-top:8px} @media(orientation:landscape) and (max-height:580px){.app{padding-bottom:78px}}
+
+/* Simple mode: keep advanced controls accessible but out of the normal flow. */
+.header{gap:7px;padding:10px}.header .brand{flex:1}.header h1{font-size:16px;letter-spacing:.3px}.header .brand small{display:none}.header .logo{width:34px;height:34px;font-size:21px;flex:none}.header .status-chip{display:none}.simple-settings{width:44px;min-height:44px;padding:0;font-size:22px;flex:none}
+.app>.metrics{display:none}.guided{display:none}.layout{gap:10px;margin-top:10px}.section{padding:14px}.section h2{margin-bottom:12px;font-size:15px;letter-spacing:0;text-transform:none}.view .section{border-top-width:2px}
+.simple-options{border:1px solid #474747;background:#252525;border-radius:10px;margin:10px 0;padding:0 12px}.simple-options>summary{cursor:pointer;min-height:44px;padding:13px 0;font-size:13px;font-weight:600;color:#e1e1e1;list-style-position:inside}.simple-options[open]{padding-bottom:10px}.simple-options[open]>summary{margin-bottom:8px}.simple-options .control-tabs{margin-bottom:0}.simple-options .field:last-child{margin-bottom:0}.simple-log{padding:0!important;background:none!important;border:0!important;box-shadow:none}.simple-log .simple-options{margin:0}.simple-save{margin:0 0 12px}
+.nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px}.nav [data-view="history"],.nav [data-view="settings"]{display:none}.nav button{font-size:11px;min-height:52px}.nav button span{font-size:19px}
+#view-discover .results-preview .result{padding:10px}.view .btn.primary{font-size:14px;min-height:48px}
+#view-cameras .cam-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#view-cameras [data-camera-tab="gallery"]{display:none}
+#view-settings .layout{grid-template-columns:1fr}
+@media(max-width:699px){.app{padding:8px 10px 88px}.layout{grid-template-columns:1fr}.section{padding:12px}.header{margin-bottom:4px}}
+@media(orientation:landscape) and (max-height:580px){.app{padding-bottom:76px}.nav button{min-height:44px}}
