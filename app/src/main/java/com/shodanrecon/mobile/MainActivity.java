@@ -128,16 +128,16 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new Bridge(), "ReconNative");
         cameras = new CameraBridge(this, this::send);
         webView.addJavascriptInterface(cameras, "ReconCameras");
-        webView.setBackgroundColor(0xff03101e);
+        webView.setBackgroundColor(0xff151515);
         // Inset a native parent so the WebView has a genuinely smaller viewport.
         android.widget.FrameLayout root = new android.widget.FrameLayout(this);
-        root.setBackgroundColor(0xff080d21);
+        root.setBackgroundColor(0xff151515);
         root.addView(webView, new android.widget.FrameLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.MATCH_PARENT,
                 android.view.ViewGroup.LayoutParams.MATCH_PARENT));
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        getWindow().setStatusBarColor(0xff080d21);
-        getWindow().setNavigationBarColor(0xff080d21);
+        getWindow().setStatusBarColor(0xff151515);
+        getWindow().setNavigationBarColor(0xff151515);
         WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(false);
         WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightNavigationBars(false);
         final int breathingRoom = Math.round(8 * getResources().getDisplayMetrics().density);
