@@ -129,20 +129,28 @@ public class MainActivity extends Activity {
         cameras = new CameraBridge(this, this::send);
         webView.addJavascriptInterface(cameras, "ReconCameras");
         webView.setBackgroundColor(0xff03101e);
-        // Keep the entire WebView viewport above system bars and the keyboard.
-        // CSS safe-area values alone are not reliable in Android WebView.
+        // Inset a native parent so the WebView has a genuinely smaller viewport.
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(0xff080d21);
+        root.addView(webView, new android.widget.FrameLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT));
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
-        WindowCompat.getInsetsController(getWindow(), webView).setAppearanceLightStatusBars(false);
-        WindowCompat.getInsetsController(getWindow(), webView).setAppearanceLightNavigationBars(false);
-        ViewCompat.setOnApplyWindowInsetsListener(webView, (view, windowInsets) -> {
+        getWindow().setStatusBarColor(0xff080d21);
+        getWindow().setNavigationBarColor(0xff080d21);
+        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(false);
+        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightNavigationBars(false);
+        final int breathingRoom = Math.round(8 * getResources().getDisplayMetrics().density);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
             Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());
             Insets keyboard = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
-            view.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, keyboard.bottom));
-            return windowInsets;
+            view.setPadding(bars.left, bars.top + breathingRoom, bars.right,
+                    Math.max(bars.bottom, keyboard.bottom) + breathingRoom);
+            return WindowInsetsCompat.CONSUMED;
         });
-        setContentView(webView);
-        ViewCompat.requestApplyInsets(webView);
+        setContentView(root);
+        ViewCompat.requestApplyInsets(root);
         webView.loadUrl("file:///android_asset/index.html");
     }
 
