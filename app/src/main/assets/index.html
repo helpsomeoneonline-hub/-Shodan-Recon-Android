@@ -9,10 +9,29 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:man
 @media(orientation:landscape) and (min-width:600px){.layout{grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr)}.layout .logs{grid-column:1/-1}}
 @media(min-width:1000px){.layout{grid-template-columns:minmax(330px,.75fr) minmax(0,1.25fr)}.header h1{font-size:23px}}
 .ip-book-row{flex-wrap:wrap}.ip-book-row .actions{flex-wrap:wrap}.ip-book-row small{font-size:11px;line-height:1.5}@media(max-width:380px){.nav button{font-size:9px}.listcard .actions{flex-shrink:1}}
+
+/* Guided workspace: presentation and navigation only. */
+:root{--bg:#080d21;--glass:#131e38;--panel:#1a2948;--edge:#384e78;--cyan:#57e9ff;--orange:#ffc365;--muted:#b2c3e0;--white:#f4f7ff;--green:#46e6ac}
+.header{background:#15213d;border-color:#5265a1}.logo{background:linear-gradient(145deg,#272e73,#133b58);color:#83f2ff}.metric{background:linear-gradient(150deg,#202d50,#121c34)}.metric:nth-child(2) strong{color:#a6a2ff}.metric:nth-child(3) strong{color:#ffc365}.metric:nth-child(4) strong{color:#46e6ac}.btn.primary{background:linear-gradient(120deg,#7cf1f7,#75aaff);color:#071b32}.btn.warn{background:#46283c;border-color:#aa6076;color:#ffd1da}.nav button.active{background:#26375d;border-radius:12px;color:#8cefff}.guided{margin-top:14px;padding:16px;border:1px solid #53669e;border-radius:18px;background:linear-gradient(145deg,#232955,#131f3c 70%);box-shadow:0 12px 28px #0005}.guided summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:44px}.guided summary::-webkit-details-marker{display:none}.guide-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#a8f3e9;color:#102d48;font-size:24px;font-weight:800;flex:none}.guide-heading{display:block;font-size:18px;font-weight:800;color:#fff;letter-spacing:.1px}.guide-sub{display:block;font-size:12px;color:#c6d4ef;margin-top:4px;line-height:1.4}.guide-toggle{margin-left:auto;color:#b9c9ea;font-size:18px}.guided[open] .guide-toggle{transform:rotate(180deg)}.guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}.guide-step{--accent:#87eaf9;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;padding:13px 11px;min-height:118px;border:1px solid #566b9d;border-top:3px solid var(--accent);border-radius:13px;background:#182746;color:#f7f8ff;overflow-wrap:anywhere}.guide-step:nth-child(2){--accent:#b9a5ff}.guide-step:nth-child(3){--accent:#ffcb75}.guide-step:nth-child(4){--accent:#6ce5b4}.guide-step:nth-child(5){--accent:#ff96c6}.guide-step:last-child{grid-column:1/-1;min-height:92px}.guide-number{display:grid;place-items:center;border-radius:9px;width:28px;height:28px;background:var(--accent);color:#101c32;font-size:14px;font-weight:800}.guide-step strong{font-size:14px;line-height:1.25}.guide-step small{color:#c5d0e7;font-size:12px;line-height:1.35}.guide-step:focus-visible,.guided summary:focus-visible{outline:3px solid #fff;outline-offset:2px}.guide-note{font-size:12px;color:#c9d6ee;line-height:1.5;margin:13px 0 0}.guide-settings{margin-top:10px}.guide-settings .btn{min-height:44px}.guide-active{box-shadow:inset 0 0 0 2px var(--accent)}@media(min-width:700px){.guide-steps{grid-template-columns:repeat(5,minmax(0,1fr))}.guide-step:last-child{grid-column:auto;min-height:118px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
 </style><link rel="stylesheet" href="cameras.css"></head><body>
 <div class="app">
 <header class="header"><div class="brand"><div class="logo">◎</div><div><h1>SHODAN RECON</h1><small>Android • Mobile workspace</small></div></div><span class="status-chip" id="network-chip">Checking network</span></header>
 <div class="metrics" style="margin-top:12px"><div class="metric"><span>Results</span><strong id="m-results">0</strong></div><div class="metric"><span>Unique</span><strong id="m-unique">0</strong></div><div class="metric"><span>Favorites</span><strong id="m-favorites">0</strong></div><div class="metric"><span>Status</span><strong id="m-status" style="font-size:16px">Idle</strong></div></div>
+
+<details class="guided" id="guided-workspace" open>
+<summary><span class="guide-mark" aria-hidden="true">✓</span><span><span class="guide-heading">Guided workspace</span><span class="guide-sub">Discover, review, manage and view your own cameras</span></span><span class="guide-toggle" aria-hidden="true">⌄</span></summary>
+<div class="guide-steps" role="group" aria-label="Workflow steps">
+<button type="button" class="guide-step" data-guide="discover"><span class="guide-number">1</span><strong>Search Shodan</strong><small>Enter a keyword and review indexed results.</small></button>
+<button type="button" class="guide-step" data-guide="results"><span class="guide-number">2</span><strong>Review &amp; save</strong><small>Filter results and save addresses to your list.</small></button>
+<button type="button" class="guide-step" data-guide="register"><span class="guide-number">3</span><strong>Register cameras</strong><small>Configure only devices you administer.</small></button>
+<button type="button" class="guide-step" data-guide="check"><span class="guide-number">4</span><strong>Check &amp; capture</strong><small>Use saved credentials and configured channels.</small></button>
+<button type="button" class="guide-step" data-guide="gallery"><span class="guide-number">5</span><strong>View pictures</strong><small>Browse, filter and export saved snapshots.</small></button>
+</div>
+<div class="actions guide-settings"><button type="button" class="btn ghost" data-guide="ipbook">IP address book</button><button type="button" class="btn ghost" data-guide="settings">API &amp; credential settings</button></div>
+<p class="guide-note">Discovery is informational. Connections and snapshots require separately registered cameras and your explicit action. The guide never starts a network request on its own.</p>
+</details>
+
 <div id="view-discover" class="view active"><div class="layout"><section class="section controls"><h2>⌕ Search configuration</h2><div class="control-tabs"><button class="tab-btn active" data-mode="shodan">SHODAN</button><button class="tab-btn" data-mode="lan">LAN RANGE</button><button class="tab-btn" data-mode="iplist">IP LIST</button></div>
 <div id="mode-shodan"><div class="field"><label for="shodan-query">Shodan search query</label><input class="input" id="shodan-query" placeholder="Example: country:TT port:443" autocomplete="off"></div><div class="two"><div class="field"><label for="shodan-pages">Pages (1–5)</label><input class="input" id="shodan-pages" type="number" value="1" min="1" max="5"></div><div class="field"><label for="shodan-limit">Result limit</label><input class="input" id="shodan-limit" type="number" value="100" min="1" max="500"></div><div class="field"><label for="shodan-threshold">Repeat threshold (0–1)</label><input class="input" id="shodan-threshold" type="number" value="0.5" min="0" max="1" step="0.1"></div><div class="field"><label for="shodan-delay">Page delay (ms)</label><input class="input" id="shodan-delay" type="number" value="1000" min="0" max="30000"></div><div class="field"><label>Shodan account</label><span class="status-chip" id="api-chip">Not checked</span></div></div><p>Returns Shodan's indexed IPs, ports and service details. Each page may use Shodan query credits. It does not attempt device passwords.</p></div>
 <div id="mode-lan" class="hidden"><div class="two"><div class="field"><label for="lan-start">Start IP</label><input class="input" id="lan-start" inputmode="decimal" value="192.168.1.1"></div><div class="field"><label for="lan-end">End IP</label><input class="input" id="lan-end" inputmode="decimal" value="192.168.1.10"></div></div><div class="field"><label for="lan-workers">LAN workers (1–20)</label><input class="input" id="lan-workers" type="number" value="20" min="1" max="20"></div><div class="field"><label for="lan-ports">Ports</label><input class="input" id="lan-ports" value="80,443,554,8080"></div><p>Checks TCP ports on a single, private IPv4 network you own or administer. Up to 256 addresses and eight ports.</p></div>
@@ -114,5 +133,49 @@ if(typeof window.addEventListener==='function'){
 }
 restoreSettings();renderProfiles();renderHistory();renderIPBook();renderResults();modeUI(state.activeMode||'shodan');showView(state.activeView||'discover');refreshEnvironment();$('api-chip').textContent=N.hasApiKey()?'Key saved':'No key';log('Mobile app ready. You control when network requests begin.');setInterval(refreshEnvironment,20000);
 })();
-</script><script src="cameras.js"></script></body></html>
+</script><script src="cameras.js"></script>
+<script>
+(() => {
+  'use strict';
+  function setupGuide() {
+    const guide = document.getElementById('guided-workspace');
+    if (!guide) return;
+    const viewFor = target => target === 'register' || target === 'check' ? 'cameras' : target;
+    function sync() {
+      const nav = document.querySelector('.nav button.active');
+      const current = nav ? nav.dataset.view : '';
+      guide.querySelectorAll('.guide-step').forEach(button => {
+        const active = viewFor(button.dataset.guide) === current;
+        button.classList.toggle('guide-active', active);
+      });
+    }
+    guide.querySelectorAll('[data-guide]').forEach(button => {
+      button.addEventListener('click', () => {
+        const target = button.dataset.guide;
+        const nav = document.querySelector('.nav [data-view="' + viewFor(target) + '"]');
+        if (!nav) return;
+        nav.click();
+        let section = document.getElementById('view-' + viewFor(target));
+        if (target === 'discover') {
+          const shodan = document.querySelector('[data-mode="shodan"]');
+          if (shodan) shodan.click();
+        }
+        if (target === 'register' || target === 'check') {
+          const cameras = document.querySelector('[data-camera-tab="devices"]');
+          if (cameras) cameras.click();
+          section = target === 'register' ? document.getElementById('cam-form-heading') : document.querySelector('.cam-batch-section');
+        }
+        guide.open = false;
+        sync();
+        if (section) section.scrollIntoView({block:'start',behavior:'auto'});
+      });
+    });
+    document.querySelectorAll('.nav button').forEach(button => button.addEventListener('click', sync));
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupGuide);
+  else setupGuide();
+})();
+</script>
+</body></html>
 
