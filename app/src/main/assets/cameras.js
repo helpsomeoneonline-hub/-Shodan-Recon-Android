@@ -66,7 +66,7 @@
           <div class="field"><label for="cam-filter">Find a camera</label><input class="input" id="cam-filter" type="search" placeholder="Name, address or port"></div>
           <div class="actions"><button class="btn primary" id="cam-new">Add camera</button><button class="btn ghost" id="cam-refresh">Refresh</button></div>
           <div id="cam-list"></div>
-          <div class="line"></div><h2 id="cam-form-heading">Add authorized camera</h2>
+          <details class="simple-options" id="cam-registration-options"><summary>Camera configuration</summary><h2 id="cam-form-heading">Add authorized camera</h2>
           <form id="cam-form" autocomplete="off"><input type="hidden" id="cam-id">
             ${field('Camera name', 'cam-name', '', 'required maxlength="100" placeholder="Front entrance"')}
             ${field('IP address or hostname', 'cam-host', '', 'required autocapitalize="none" spellcheck="false" placeholder="192.168.1.20"')}
@@ -84,9 +84,9 @@
             </details>
             <label class="cam-check"><input type="checkbox" id="cam-authorized" required>I own this camera or have permission to administer it.</label>
             <div class="actions"><button class="btn primary fill" type="submit">Save camera</button><button class="btn ghost" type="button" id="cam-clear-form">Clear form</button></div>
-          </form>
-          <div class="line"></div><h2>Configuration transfer</h2><p>Import or export camera addresses, paths and channel selections. Credentials and passwords are excluded. Imported cameras must be authorized before connecting.</p>
-          <div class="actions"><button class="btn ghost" id="cam-import-config">Import JSON</button><button class="btn ghost" id="cam-export-config">Export JSON</button></div>
+          </form></details>
+          <details class="simple-options"><summary>Import or export configuration</summary><p>Import or export camera addresses, paths and channel selections. Credentials and passwords are excluded. Imported cameras must be authorized before connecting.</p>
+          <div class="actions"><button class="btn ghost" id="cam-import-config">Import JSON</button><button class="btn ghost" id="cam-export-config">Export JSON</button></div></details>
         </section>
         <div class="cam-tools"><section class="section cam-batch-section"><h2>Automatic Camera Manager</h2>
           <p>Select registered cameras in the list, then start. Each camera uses its assigned credential, checks its connection and captures its configured snapshot channels in sequence.</p>
@@ -112,12 +112,12 @@
         </section></div>
       </div></div>
       <div class="cam-pane" id="cam-pane-gallery"><section class="section"><h2>Snapshot gallery <span class="counter" id="cam-snapshot-count">0</span></h2>
-        <div class="cam-gallery-toolbar"><div class="field"><label for="cam-snapshot-filter">Search snapshots</label><input class="input" id="cam-snapshot-filter" type="search" placeholder="Camera, IP, channel or capture date"></div><label class="cam-check"><input type="checkbox" id="cam-only-flagged">Show images flagged for review</label></div>
+        <details class="simple-options"><summary>Gallery filters</summary><div class="cam-gallery-toolbar"><div class="field"><label for="cam-snapshot-filter">Search snapshots</label><input class="input" id="cam-snapshot-filter" type="search" placeholder="Camera, IP, channel or capture date"></div><label class="cam-check"><input type="checkbox" id="cam-only-flagged">Show images flagged for review</label></div>
         <div class="two"><div class="field"><label for="cam-gallery-camera">Camera address</label><select id="cam-gallery-camera"><option value="">All cameras</option></select></div><div class="field"><label for="cam-gallery-date">Capture date</label><input class="input" id="cam-gallery-date" type="date"></div></div>
-        <div class="actions"><button class="btn ghost" id="cam-gallery-clear-filters">Clear gallery filters</button></div>
-        <div class="actions"><button class="btn warn" id="cam-delete-flagged">Delete flagged images</button><button class="btn ghost" id="cam-gallery-refresh">Refresh gallery</button></div>
+        <div class="actions"><button class="btn ghost" id="cam-gallery-clear-filters">Clear gallery filters</button></div></details>
+        <details class="simple-options"><summary>Storage and cleanup</summary><div class="actions"><button class="btn warn" id="cam-delete-flagged">Delete flagged images</button><button class="btn ghost" id="cam-gallery-refresh">Refresh gallery</button></div>
         <p class="cam-storage" id="cam-storage"></p><div class="actions"><button class="btn ghost" id="cam-select-storage">Choose export folder</button></div>
-        <p>Downloaded images stay in this app's gallery. Choose an Android folder for exports, or export an individual image to a location you select. Exact duplicate, empty and corrupted downloads are flagged for review.</p>
+        <p>Downloaded images stay in this app's gallery. Choose an Android folder for exports, or export an individual image to a location you select. Exact duplicate, empty and corrupted downloads are flagged for review.</p></details>
         <div class="cam-gallery" id="cam-gallery"></div><div class="actions" style="margin-top:14px"><button class="btn ghost" id="cam-gallery-previous">Previous</button><span class="counter" id="cam-gallery-page"></span><button class="btn ghost" id="cam-gallery-next">Next</button></div>
       </section></div>
       <div class="cam-pane" id="cam-pane-credentials"><section class="section"><h2>Camera credentials</h2><p>Configure one shared username and six password presets in Settings. Choose one configured preset in each camera profile. Existing credentials remain available to preserve your camera connections.</p><div class="actions"><button class="btn primary" id="cam-open-credential-settings">Manage six presets</button></div><div class="line"></div><h2>Saved credentials</h2><p class="cam-credential-note">Only configuration status is displayed. Secrets are encrypted with Android Keystore.</p><div id="cam-credential-list"></div></section></div>
@@ -156,7 +156,7 @@
       el.querySelector('.batch-select').onchange = event => { const id = String(camera.id); if (event.target.checked) batchSelection.add(id); else batchSelection.delete(id); rememberBatchSelection(); renderBatch(); };
       el.querySelector('.batch-select').dataset.cameraId = String(camera.id);
       el.querySelector('.use').onclick = () => selectCamera(String(camera.id));
-      el.querySelector('.edit').onclick = () => { loadCameraForm(camera); $('cam-form-heading').scrollIntoView({block: 'start', behavior: 'smooth'}); };
+      el.querySelector('.edit').onclick = () => { loadCameraForm(camera); $('cam-registration-options').open = true; $('cam-form-heading').scrollIntoView({block: 'start', behavior: 'smooth'}); };
       el.querySelector('.delete').onclick = () => { if (confirm('Delete "' + (camera.name || camera.host) + '"? Saved snapshots will remain in the gallery.')) command('delete-camera', {id: camera.id}); };
       list.appendChild(el);
     }
@@ -366,7 +366,7 @@
     view.querySelectorAll('[data-camera-tab]').forEach(el => el.onclick = () => showTab(el.dataset.cameraTab));
     $('cam-filter').oninput = renderCameras; $('cam-selected').onchange = () => selectCamera($('cam-selected').value);
     $('cam-method').onchange = updateMethod;
-    $('cam-new').onclick = $('cam-clear-form').onclick = () => { resetCameraForm(); $('cam-form-heading').scrollIntoView({block: 'start', behavior: 'smooth'}); };
+    $('cam-new').onclick = $('cam-clear-form').onclick = () => { resetCameraForm(); $('cam-registration-options').open = true; $('cam-form-heading').scrollIntoView({block: 'start', behavior: 'smooth'}); };
     $('cam-form').addEventListener('input', persistDraft); $('cam-form').addEventListener('change', persistDraft);
     $('cam-scheme').addEventListener('change', () => { if ($('cam-scheme').value === 'https' && $('cam-port').value === '80') $('cam-port').value = '443'; else if ($('cam-scheme').value === 'http' && $('cam-port').value === '443') $('cam-port').value = '80'; persistDraft(); });
     $('cam-form').onsubmit = event => {
@@ -506,7 +506,7 @@
       $('cam-method').value = rtsp ? 'rtsp' : 'http'; updateMethod();
       $('cam-authorized').checked = false; persistDraft();
       addDiagnostic('Camera registration prepared from ' + String(source || 'IP List') + '. Review its connection settings and confirm authorization before saving.');
-      $('cam-form-heading').scrollIntoView({block:'start',behavior:'smooth'}); $('cam-name').focus();
+      $('cam-registration-options').open = true; $('cam-form-heading').scrollIntoView({block:'start',behavior:'smooth'}); $('cam-name').focus();
     },
     showGallery() { init(); showTab('gallery'); refresh(); },
     refresh
