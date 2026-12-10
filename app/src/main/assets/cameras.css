@@ -63,3 +63,46 @@
 :is(#view-cameras,#view-gallery) button:focus-visible,#cam-preset-section button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 @media(min-width:1000px){:is(#view-cameras,#view-gallery) .cam-batch-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){#cam-preset-section .cam-preset-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Section colours: charcoal shell, distinct accents for navigation and content. */
+:root{--bg:#151515;--glass:#222222;--panel:#2b2b2b;--edge:#464646;--cyan:#e9c46a;--orange:#ffb870;--muted:#c4c4c4;--white:#f7f7f7;--green:#65e4a1;--red:#ff858b}
+html,body{background:#151515;color:var(--white)}body{background-image:none}
+.header{background:#222222;border-color:#454545;position:relative;top:auto;backdrop-filter:none}
+.logo{background:#303030;color:#f6d679;border-color:#b59b51;box-shadow:none}
+.status-chip{background:#292929}.metric{background:#252525;border-color:#454545}.metric:nth-child(1) strong{color:#ffad65}.metric:nth-child(2) strong{color:#c1a0fa}.metric:nth-child(3) strong{color:#f7d477}.metric:nth-child(4) strong{color:#65e4a1}
+.guided{background:#222222;border-color:#484848}.guide-heading{color:#fff}.guide-sub,.guide-note,.guide-step small{color:#cdcdcd}.guide-mark{background:#e9c46a;color:#211e16}.guide-toggle{color:#d0d0d0}
+.guide-step{background:#2a2a2a;border-color:#505050;border-top-color:var(--accent);color:#fafafa;--accent:#ffad65}.guide-step:nth-child(2){--accent:#c1a0fa}.guide-step:nth-child(3){--accent:#f7d477}.guide-step:nth-child(4){--accent:#65e4a1}.guide-step:nth-child(5){--accent:#ff96c6}
+#view-discover,.nav [data-view="discover"]{--cyan:#ffad65;--section-edge:#875c3a}
+#view-results,.nav [data-view="results"]{--cyan:#c1a0fa;--section-edge:#6b538e}
+#view-ipbook,.nav [data-view="ipbook"]{--cyan:#f7d477;--section-edge:#83703d}
+#view-history,.nav [data-view="history"]{--cyan:#ff9994;--section-edge:#80504c}
+#view-cameras,.nav [data-view="cameras"]{--cyan:#65e4a1;--section-edge:#386f55}
+#view-gallery,.nav [data-view="gallery"]{--cyan:#ff96c6;--section-edge:#85506b}
+#view-settings,.nav [data-view="settings"]{--cyan:#d6d9dc;--section-edge:#686868}
+.view .section{border:1px solid var(--section-edge,#464646);border-top:3px solid var(--cyan);background:#222222}.view .section h2,.view .counter{color:var(--cyan)}
+.btn,.btn.ghost{background:#303030;border-color:#5b5b5b;color:#f7f7f7}.btn.primary{background:var(--cyan);color:#171717;border:0}.btn.warn{background:#422b2b;border-color:#9d5d5d;color:#ffd0d0}
+.input,select,textarea{background:#181818;border-color:#555;color:#f7f7f7}input::placeholder,textarea::placeholder{color:#999}.input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #ffffff18}
+.control-tabs{background:#171717}.tab-btn.active{background:var(--cyan);color:#181818;box-shadow:none}.result,.listcard{background:#292929;border-color:#4d4d4d}.pill{background:#343434;border-color:#5b5b5b;color:#ededed}.log{background:#191919;border-color:#6e5742;color:#f5c58f}.log .time{color:#c4c4c4}
+.nav{background:#222222;border-color:#555;box-shadow:0 -4px 14px #0006}.nav button{color:var(--cyan);min-width:0}.nav button.active{background:#393939;box-shadow:inset 0 2px 0 var(--cyan);color:var(--cyan)}#toast{background:#333;border-color:#888;color:#fff}
+:is(#view-cameras,#view-gallery) :is(.cam-card,.cam-channel,.cam-status,.cam-snapshot,.cam-batch-live,.cam-diagnostics){background:#292929;border-color:#505050}
+:is(#view-cameras,#view-gallery) :is(.cam-tabs .active,.cam-channel:has(input:checked)){background:#353535;border-color:var(--cyan);color:var(--cyan)}
+:is(#view-cameras,#view-gallery) .cam-card.selected{box-shadow:none;border-color:var(--cyan)}
+:is(#view-cameras,#view-gallery) .cam-thumb{background:#171717}
+.app{padding-top:12px;padding-bottom:100px} .view{scroll-margin-top:8px} @media(orientation:landscape) and (max-height:580px){.app{padding-bottom:78px}}
+
+/* Simple mode: keep advanced controls accessible but out of the normal flow. */
+.header{gap:7px;padding:10px}.header .brand{flex:1}.header h1{font-size:16px;letter-spacing:.3px}.header .brand small{display:none}.header .logo{width:34px;height:34px;font-size:21px;flex:none}.header .status-chip{display:none}.simple-settings{width:44px;min-height:44px;padding:0;font-size:22px;flex:none}
+.app>.metrics{display:none}.guided{display:none}.layout{gap:10px;margin-top:10px}.section{padding:14px}.section h2{margin-bottom:12px;font-size:15px;letter-spacing:0;text-transform:none}.view .section{border-top-width:2px}
+.simple-options{border:1px solid #474747;background:#252525;border-radius:10px;margin:10px 0;padding:0 12px}.simple-options>summary{cursor:pointer;min-height:44px;padding:13px 0;font-size:13px;font-weight:600;color:#e1e1e1;list-style-position:inside}.simple-options[open]{padding-bottom:10px}.simple-options[open]>summary{margin-bottom:8px}.simple-options .control-tabs{margin-bottom:0}.simple-options .field:last-child{margin-bottom:0}.simple-log{padding:0!important;background:none!important;border:0!important;box-shadow:none}.simple-log .simple-options{margin:0}.simple-save{margin:0 0 12px}
+.nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px}.nav [data-view="history"],.nav [data-view="settings"]{display:none}.nav button{font-size:11px;min-height:52px}.nav button span{font-size:19px}
+#view-discover .results-preview .result{padding:10px}.view .btn.primary{font-size:14px;min-height:48px}
+#view-cameras .cam-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#view-cameras [data-camera-tab="gallery"]{display:none}
+#view-settings .layout{grid-template-columns:1fr}
+@media(max-width:699px){.app{padding:8px 10px 88px}.layout{grid-template-columns:1fr}.section{padding:12px}.header{margin-bottom:4px}}
+@media(orientation:landscape) and (max-height:580px){.app{padding-bottom:76px}.nav button{min-height:44px}}
+
+/* Compact live status stays visible on the Search screen. */
+.app:has(#view-discover.active)>.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.app>.metrics>.metric:nth-child(2),.app>.metrics>.metric:nth-child(3){display:none}
+.app>.metrics>.metric{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app>.metrics>.metric strong{margin:0;font-size:16px}
