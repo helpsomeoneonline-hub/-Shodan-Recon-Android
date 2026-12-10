@@ -100,3 +100,9 @@ html,body{background:#151515;color:var(--white)}body{background-image:none}
 #view-settings .layout{grid-template-columns:1fr}
 @media(max-width:699px){.app{padding:8px 10px 88px}.layout{grid-template-columns:1fr}.section{padding:12px}.header{margin-bottom:4px}}
 @media(orientation:landscape) and (max-height:580px){.app{padding-bottom:76px}.nav button{min-height:44px}}
+
+/* Compact live status stays visible on the Search screen. */
+.app:has(#view-discover.active)>.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.app>.metrics>.metric:nth-child(2),.app>.metrics>.metric:nth-child(3){display:none}
+.app>.metrics>.metric{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.app>.metrics>.metric strong{margin:0;font-size:16px}
